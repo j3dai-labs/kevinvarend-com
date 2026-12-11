@@ -20,6 +20,8 @@ async def run(engine):
     b = await engine.launch()
     for w in (390, 820, 1440):
         pg = await b.new_page(viewport={"width": w, "height": 900})
+        # Cookie choice made up front (Reject), so the banner does not cover the UI under test; scripts/test-consent.py covers the banner.
+        await pg.add_init_script("try{localStorage.setItem('j3d_consent',JSON.stringify({analytics:false,t:Date.now()}))}catch(e){}")
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
         pg.on("console", lambda m: errs.append(m.text[:160]) if m.type == "error" else None)
