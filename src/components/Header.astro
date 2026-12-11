@@ -1,0 +1,87 @@
+---
+// Same behaviour as the j3d.ai header: transparent over the dark hero, solid
+// navy once the page scrolls; "Home" scrolls back to the top;
+// the mobile menu closes on scroll, on a link tap, on Escape and on a tap outside.
+interface Props { links: { href: string; label: string }[]; cta: { href: string; label: string }; }
+const { links, cta } = Astro.props;
+---
+<header class="site-header overlay">
+  <div class="wrap bar">
+    <a class="brand" data-top href="/" aria-label="Home, back to top">
+      <span>Home</span>
+    </a>
+    <nav aria-label="Main" class="menu">
+      <input type="checkbox" id="menu-toggle" class="toggle sr-only" aria-label="Menu" aria-controls="main-menu" />
+      <label for="menu-toggle" class="burger-btn"><span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span></label>
+      <ul id="main-menu">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a class="btn btn-line" href={cta.href}>{cta.label}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var t = document.getElementById("menu-toggle"); if (!t) return;
+    var start = 0, close = function () { if (t.checked) t.checked = false; };
+    t.addEventListener("change", function () { start = window.scrollY; });
+    window.addEventListener("scroll", function () { if (t.checked && Math.abs(window.scrollY - start) > 40) close(); }, { passive: true });
+    document.addEventListener("click", function (e) {
+      if (!t.checked) return;
+      if (e.target.closest("#main-menu a")) return close();
+      if (!e.target.closest(".site-header")) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && t.checked) { close(); t.focus(); } });
+  })();
+</script>
+<script is:inline>
+  // "Home" links: on the page already open, scroll smoothly to the
+  // top instead of reloading, and drop any #section from the address bar.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-top]"); if (!a) return;
+    var u = new URL(a.href, location.href);
+    if (u.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "")) return;
+    e.preventDefault();
+    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  });
+</script>
+<script is:inline>
+  (function () {
+    var h = document.querySelector(".site-header.overlay"); if (!h) return;
+    var set = function () { h.classList.toggle("solid", window.scrollY > 24); };
+    set(); window.addEventListener("scroll", set, { passive: true });
+  })();
+</script>
+
+<style>
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; color: var(--white); background: transparent; border-bottom: 1px solid transparent; transition: background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease; }
+  .site-header.solid, .site-header:has(.toggle:checked) { background: rgba(31, 30, 58, .92); -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px); border-bottom-color: var(--line-dark); }
+  @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; min-height: 48px; }
+  .brand span { font: 600 12.5px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; border-bottom: 1px solid transparent; padding: 6px 0; transition: border-color .2s; }
+  .brand:hover span { border-bottom-color: var(--pink); }
+  .burger-btn { display: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 30px; }
+  .menu a:not(.btn) { text-decoration: none; font-size: 14.5px; letter-spacing: .02em; color: rgba(255, 255, 255, .86); display: inline-flex; min-height: 44px; align-items: center; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .menu a:not(.btn):hover { color: var(--white); border-bottom-color: var(--pink); }
+  .menu .btn { min-height: 42px; padding: 0 22px; font-size: 12px; border-color: rgba(255, 255, 255, .5); }
+  .menu .btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+  @media (max-width: 900px) {
+    .burger-btn { display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
+    .toggle:focus-visible + .burger-btn { outline: 3px solid var(--pink); border-radius: 8px; }
+    .burger, .burger::before, .burger::after { display: block; width: 22px; height: 2px; background: currentColor; position: relative; transition: transform .2s; }
+    .burger::before, .burger::after { content: ""; position: absolute; left: 0; }
+    .burger::before { top: -7px; } .burger::after { top: 7px; }
+    .toggle:checked + .burger-btn .burger { background: transparent; }
+    .toggle:checked + .burger-btn .burger::before { transform: translateY(7px) rotate(45deg); }
+    .toggle:checked + .burger-btn .burger::after { transform: translateY(-7px) rotate(-45deg); }
+    .toggle:not(:checked) ~ ul { display: none; }
+    .toggle:checked ~ ul { position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px clamp(20px, 5vw, 64px) 24px; background: var(--navy-ink); border-bottom: 1px solid var(--line-dark); }
+    .toggle:checked ~ ul li { border-top: 1px solid var(--line-dark); }
+    .toggle:checked ~ ul li:last-child { border: 0; padding-top: 16px; }
+    .toggle:checked ~ ul a:not(.btn) { min-height: 52px; font-size: 16px; }
+  }
+</style>

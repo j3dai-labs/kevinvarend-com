@@ -1,2 +1,0 @@
-# kevinvarend-com
-Kevin Website.

@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+import { getEntry } from "astro:content";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonld?: object[] }
+const { title, description, path = "/", noindex = false, jsonld = [] } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL("/og-image.jpg", Astro.site).href;
+const ogAlt = "Kevin Varend, Co-Founder and Managing Director of J3D.AI";
+const preview = import.meta.env.PUBLIC_PREVIEW === "1";
+const { contact } = (await getEntry("pages", "home"))!.data;
+const onHome = path === "/";
+const at = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+const links = [{ href: at("about"), label: "About" }, { href: at("works"), label: "Highlights" }, { href: at("media"), label: "Media" }, { href: at("orgs"), label: "Partners" }];
+const social = contact.links.filter((l) => /linkedin|instagram/.test(l.href));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1f1e3a" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="author" content="Kevin Varend" />
+  <meta property="og:type" content="profile" />
+  <meta property="profile:first_name" content="Kevin" />
+  <meta property="profile:last_name" content="Varend" />
+  <meta property="og:site_name" content="Kevin Varend" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={ogAlt} />
+  <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt" />
+  {(noindex || preview) && <meta name="robots" content="noindex" />}
+  {preview && <meta name="claude:search" content="Preview of the rebuilt kevinvarend.com personal landing page, built with Astro: dark navy hero with portrait, featured-in logo slider, short about, three practices, selected highlights, voices, partners and clients strip, contact." />}
+  {jsonld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonld.length === 1 ? jsonld[0] : { "@context": "https://schema.org", "@graph": jsonld })} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header links={links} cta={{ href: at("contact"), label: "Contact" }} />
+  <main id="main"><slot /></main>
+  <Footer email={contact.email} social={social} base={onHome ? "" : "/"} />
+</body>
+</html>

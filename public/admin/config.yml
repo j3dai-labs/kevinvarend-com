@@ -1,0 +1,98 @@
+# Content editor (Decap CMS) for kevinvarend.com.
+# Login with GitHub. Every "Publish" becomes a commit to j3dai-labs/kevinvarend-com,
+# Vercel rebuilds in about a minute, and every change can be rolled back.
+# Needs GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in Vercel (used by /api/auth).
+backend:
+  name: github
+  repo: j3dai-labs/kevinvarend-com
+  branch: main
+  base_url: https://kevinvarend.com
+  auth_endpoint: api/auth
+
+publish_mode: editorial_workflow
+site_url: https://kevinvarend.com
+display_url: https://kevinvarend.com
+locale: en
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: src/content/pages/home.json
+        format: json
+        fields:
+          - { name: seoTitle, label: "Search title", widget: string }
+          - { name: seoDescription, label: "Search description", widget: text }
+          - name: hero
+            label: Hero
+            widget: object
+            fields:
+              - { name: eyebrow, label: Title line, widget: string }
+              - { name: first, label: First name, widget: string }
+              - { name: last, label: Last name, widget: string }
+              - { name: line, label: Intro sentence, widget: text }
+              - { name: primary, label: Main button, widget: object, fields: [{ name: label, widget: string }, { name: href, label: Link, widget: string }] }
+              - { name: secondary, label: Second link, widget: object, fields: [{ name: label, widget: string }, { name: href, label: Link, widget: string }] }
+              - { name: bases, label: Based in, widget: string }
+          - name: featured
+            label: As featured in
+            widget: object
+            fields:
+              - { name: eyebrow, label: Label, widget: string }
+              - { name: items, label: Logos (slider), widget: list, fields: [{ name: name, widget: string }, { name: logo, label: "Logo (webp, transparent background)", widget: image }] }
+              - { name: coverage, label: Selected coverage (keep to three), widget: list, fields: [{ name: outlet, widget: string }, { name: title, widget: string }, { name: cta, label: Link text, widget: string }, { name: href, label: Link, widget: string }] }
+          - name: about
+            label: About
+            widget: object
+            fields:
+              - { name: eyebrow, widget: string }
+              - { name: headline, widget: string }
+              - { name: accent, label: Headline accent, widget: string }
+              - { name: text, label: Short bio, widget: text }
+              - { name: stages, label: Stages line, widget: string }
+              - { name: roles, label: Roles, widget: list, fields: [{ name: role, widget: string }, { name: org, label: Organisation, widget: string }, { name: href, label: Link (optional), widget: string, required: false, default: "" }] }
+          - name: practice
+            label: What he does
+            widget: object
+            fields:
+              - { name: eyebrow, widget: string }
+              - { name: headline, widget: string }
+              - { name: accent, widget: string }
+              - { name: items, label: Practices, widget: list, fields: [{ name: title, widget: string }, { name: text, label: One sentence, widget: text }] }
+              - { name: statsLabel, label: Figures label, widget: string }
+              - { name: stats, label: Figures, widget: list, fields: [{ name: value, widget: string }, { name: label, widget: string }] }
+          - name: works
+            label: Selected highlights
+            widget: object
+            fields:
+              - { name: eyebrow, widget: string }
+              - { name: headline, widget: string }
+              - { name: accent, widget: string }
+              - { name: items, label: Highlights (keep to four), widget: list, fields: [{ name: kind, widget: string }, { name: year, label: Year or tag, widget: string }, { name: title, widget: string }, { name: text, label: One sentence, widget: text }, { name: cta, label: Link text, widget: string, required: false, default: "" }, { name: href, label: Link (optional), widget: string, required: false, default: "" }] }
+              - { name: more, label: Also (short links), widget: list, fields: [{ name: label, widget: string }, { name: href, label: Link, widget: string }] }
+          - name: voices
+            label: Voices
+            widget: object
+            fields:
+              - { name: eyebrow, widget: string }
+              - { name: items, label: Quotes (keep to two), widget: list, fields: [{ name: quote, widget: text }, { name: name, widget: string }, { name: role, label: Role and organisation, widget: string }] }
+          - name: partners
+            label: Partners and clients
+            widget: object
+            fields:
+              - { name: eyebrow, label: Label, widget: string }
+              - { name: items, label: Logos (strip), widget: list, fields: [{ name: name, widget: string }, { name: logo, label: "Logo (webp, transparent background)", widget: image }] }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: eyebrow, widget: string }
+              - { name: headline, widget: string }
+              - { name: accent, widget: string }
+              - { name: text, widget: text }
+              - { name: email, widget: string }
+              - { name: links, label: Buttons, widget: list, fields: [{ name: label, widget: string }, { name: href, label: Link, widget: string }] }

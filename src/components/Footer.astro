@@ -1,0 +1,52 @@
+---
+// Footer in the j3d.ai pattern: identity, page links, direct contact, then the
+// legal line. "Home" scrolls to the top like the header link.
+interface Props { email: string; social: { label: string; href: string }[]; base?: string; }
+const { email, social, base = "" } = Astro.props;
+const links: [string, string, boolean][] = [["Home", "/", true], ["About", `${base}#about`, false], ["Highlights", `${base}#works`, false], ["Contact", `${base}#contact`, false]];
+---
+<footer class="foot">
+  <div class="wrap top">
+    <div class="id">
+      <a href="/" data-top class="sig" aria-label="Home, back to top">Kevin <em>Varend</em></a>
+      <p class="claim">Antifragile alliances for the AI economy.</p>
+      <p class="hubs">Munich · Tallinn · Mumbai · Dubai</p>
+    </div>
+    <nav aria-label="Footer" class="links">
+      <ul>{links.map(([l, h, top]) => <li><a href={h} {...(top ? { "data-top": "" } : {})}>{l}</a></li>)}</ul>
+    </nav>
+    <div class="reach">
+      <p class="ct">Write</p>
+      <a href={`mailto:${email}`}>{email}</a>
+      <p class="ct">Elsewhere</p>
+      <ul class="social">{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>© {new Date().getFullYear()} Kevin Varend · J3D.AI Labs OÜ</p>
+    <p class="base-links"><a href="https://j3d.ai/">J3D.AI</a><a href="https://j3d.ai/hoc/">House of Collaboration</a><a href="https://j3d.ai/legal/imprint/">Imprint</a><a href="https://j3d.ai/legal/privacy/">Privacy</a></p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--navy-ink); color: var(--white); padding: clamp(56px, 7vw, 88px) 0 28px; position: relative; }
+  .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(181, 221, 254, .35), rgba(238, 112, 193, .35), transparent); }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .foot .sig { display: inline-block; font: 500 34px/1 var(--serif); letter-spacing: -.01em; border: 0; min-height: 0; }
+  .sig em { color: var(--light-blue); font-style: italic; }
+  .claim { font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin: 18px 0 0; max-width: 24ch; color: rgba(255, 255, 255, .86); }
+  .hubs { margin: 12px 0 0; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  .ct { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: rgba(255, 255, 255, .55); margin: 0 0 4px; }
+  .reach .ct + a + .ct { margin-top: 18px; }
+  .links ul, .social { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .social { display: flex; gap: 22px; }
+  .foot a { color: var(--white); text-decoration: none; font-size: 15px; display: inline-flex; min-height: 40px; align-items: center; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .foot a:hover { color: var(--light-blue); border-bottom-color: var(--pink); }
+  .reach > a { color: var(--light-blue); }
+  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line-dark); margin-top: clamp(40px, 5vw, 64px); padding-top: 18px; font-size: 13px; color: rgba(255, 255, 255, .55); }
+  .base p { margin: 0; }
+  .base-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .base-links a { font-size: 13px; color: rgba(255, 255, 255, .72); min-height: 36px; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .id { grid-column: 1 / -1; } }
+  @media (max-width: 420px) { .base { flex-direction: column; align-items: flex-start; } }
+</style>

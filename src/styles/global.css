@@ -1,0 +1,92 @@
+/* Self-hosted fonts: faster, no layout jump, and no visitor data sent to Google
+   (German courts have fined sites for loading Google Fonts from Google's servers). */
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-italic-variable.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("/fonts/roboto-latin-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: optional; }
+/* Metric-matched fallbacks so text keeps its size while the web font loads. */
+@font-face { font-family: "Cormorant Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 84%; ascent-override: 92%; descent-override: 29%; }
+/* Arial-metric fallbacks sized to Roboto, one per weight range, so text does not reflow when the web font arrives (measured: Roboto regular 100.4% of Arial, bold 94.7%). */
+@font-face { font-family: "Roboto Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"), local("LiberationSans"); font-weight: 100 500; size-adjust: 100.4%; ascent-override: 92.5%; descent-override: 24.3%; }
+@font-face { font-family: "Roboto Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; size-adjust: 94.7%; ascent-override: 98%; descent-override: 25.8%; }
+/* Shared tokens with J3D.AI (design system "J3D.AI x HoC 2027"), so the two sites feel related.
+   One navy for text and dark fills, purple accent on light, light blue on dark,
+   pink for dates and actions, 20px cards, 61 x 4 accent rule. */
+:root {
+  --navy: #2a2947;
+  --navy-deep: #24214d;
+  --navy-ink: #1f1e3a;
+  --purple: #977cb5;
+  --purple-ink: #6b5490;
+  --light-blue: #b5ddfe;
+  --pink: #ee70c1;
+  --paper: #fbfaff;
+  --white: #fff;
+  --line: rgba(42, 41, 71, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.17);
+  --gradient: linear-gradient(135deg, #daeffa 0%, #dde3f3 33%, #ecddf2 67%, #ddcaf6 100%);
+  --serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --sans: "Roboto", "Roboto Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1180px;
+  --radius: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; max-width: 100%; }
+body { margin: 0; font: 17px/1.6 var(--sans); color: var(--navy); background: var(--paper); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 2 * clamp(20px, 5vw, 64px), var(--wrap)); margin-inline: auto; }
+.band { padding-block: var(--section-y); }
+:root { --section-y: clamp(64px, 9vw, 112px); --section-head-gap: 40px; }
+/* Logo strips share the section rhythm: eyebrow, rule, then content at the
+   same gap as every other section. Two sections on the same background
+   share one gap instead of stacking two. */
+.strip { padding-block: var(--section-y); }
+.strip .marquee { margin-top: var(--section-head-gap); }
+.strip + .band.same-bg, .band.same-bg-prev + .strip { padding-top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Eyebrow + accent rule + two-tone headline (DS01 components 03 and 04) */
+.eyebrow { font-size: 12.5px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; color: var(--purple-ink); margin: 0; }
+.rule { display: block; width: 61px; height: 4px; background: var(--purple); margin-top: 16px; }
+.h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 5.2vw, 60px); line-height: 1; letter-spacing: -0.02em; margin: 30px 0 0; text-wrap: balance; }
+.accent { color: var(--purple); }
+.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 60ch; }
+.dark { background: var(--navy); color: var(--white); }
+.dark .eyebrow, .page-dark .eyebrow { color: var(--light-blue); }
+.dark .rule, .page-dark .rule { background: var(--light-blue); }
+.dark .accent, .page-dark .accent { color: var(--light-blue); }
+.dark .accent, .page-dark .accent { color: var(--light-blue); }
+
+/* Buttons: 52px pill */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; font: 700 13px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.btn-line { border-color: currentColor; background: transparent; }
+.btn-line:hover { background: rgba(151, 124, 181, 0.12); }
+.dark .btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+.btn-pink { background: var(--pink); color: var(--navy-ink); }
+.btn-pink:hover { background: #f38fd0; transform: translateY(-1px); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--white); color: var(--navy); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+.anchor { display: block; height: 0; }
+
+/* Section head: eyebrow, rule, two-tone headline */
+.head { max-width: 760px; }
+.link { font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.link span { transition: transform .2s; }
+.link:hover span { transform: translateX(3px); }
+.dark .link { color: var(--light-blue); }
+
+/* Logo strips (j3d.ai pattern): white band, eyebrow and rule, then the slider */
+.strip { background: var(--white); border-bottom: 1px solid var(--line); }
+
+/* Reveal: transform and opacity only, so no layout shift */
+html.motion .rv { opacity: 0; transform: translateY(16px); transition: opacity .9s cubic-bezier(.2,.7,.1,1), transform .9s cubic-bezier(.2,.7,.1,1); }
+html.motion .rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found | Kevin Varend" description="This page does not exist. Continue to the home page of Kevin Varend." path="/404/" noindex>
+  <section class="nf">
+    <div class="wrap">
+      <p class="eyebrow">404</p><span class="rule" aria-hidden="true"></span>
+      <h1 class="h2">This page has <span class="accent">moved on.</span></h1>
+      <p class="lede">Everything now lives on one page.</p>
+      <div class="actions"><a class="btn btn-pink" href="/">Go to the home page</a><a class="btn btn-line" href="https://j3d.ai/">Visit J3D.AI</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding: 120px 0 80px; background: linear-gradient(180deg, #23214a, var(--navy-ink)); color: var(--white); }
+  .nf .eyebrow { color: var(--light-blue); }
+  .nf .rule { background: var(--light-blue); }
+  .nf .accent { color: var(--light-blue); font-style: italic; }
+  .nf .h2 { font-size: clamp(48px, 8vw, 96px); }
+  .nf .lede { color: rgba(255, 255, 255, .8); margin-top: 24px; }
+</style>

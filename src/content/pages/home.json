@@ -1,0 +1,115 @@
+{
+  "seoTitle": "Kevin Varend | Co-Founder and Managing Director, J3D.AI",
+  "seoDescription": "Kevin Varend is Co-Founder and Managing Director of J3D.AI and co-founder of the House of Collaboration in Davos. Market access advisory, AI readiness and sovereign convening across Europe and Asia.",
+  "hero": {
+    "eyebrow": "Co-Founder and Managing Director, J3D.AI",
+    "first": "Kevin",
+    "last": "Varend",
+    "line": "Making collaboration more profitable than competition, through market access advisory, AI readiness and sovereign convening across Europe and Asia.",
+    "primary": { "label": "Write to Kevin", "href": "mailto:kevin@j3d.ai" },
+    "secondary": { "label": "Book a call with the team", "href": "https://calendly.com/j3d-ai/hoc" },
+    "bases": "Munich · Tallinn · Mumbai · Dubai"
+  },
+  "featured": {
+    "eyebrow": "As featured in",
+    "items": [
+      { "name": "The New York Times", "logo": "/images/logos/the-new-york-times-logo.webp" },
+      { "name": "The Washington Post", "logo": "/images/logos/the-washington-post-logo.webp" },
+      { "name": "Xinhua", "logo": "/images/logos/xinhua-logo.webp" },
+      { "name": "Blick", "logo": "/images/logos/blick-logo.webp" },
+      { "name": "Newsweek", "logo": "/images/logos/newsweek-logo.webp" },
+      { "name": "World Health Organization", "logo": "/images/logos/world-health-organization-logo.webp" },
+      { "name": "Ministry of Foreign Affairs of Estonia", "logo": "/images/logos/ministry-of-foreign-affairs-of-estonia-logo.webp" },
+      { "name": "ESMT Berlin", "logo": "/images/logos/esmt-berlin-logo.webp" }
+    ],
+    "coverage": [
+      { "outlet": "The New York Times", "title": "The new Davos houses, and what they signal about diplomacy", "cta": "Read coverage", "href": "https://www.nytimes.com/2026/01/20/business/davos-trump.html" },
+      { "outlet": "Blick", "title": "Estland begrüsst Partner in Tiny Häusern", "cta": "Read interview", "href": "https://www.blick.ch/wirtschaft/wef/geschaefte-in-vertraulichem-rahmen-estland-begruesst-partner-in-tiny-haeusern-id21613289.html" },
+      { "outlet": "Ministry of Foreign Affairs of Estonia", "title": "This week in Davos: Estonian Leap", "cta": "Read post", "href": "https://www.linkedin.com/posts/ministry-of-foreign-affairs-of-estonia_this-week-in-davos-we-hosted-estonian-leap-activity-7420468961634385920-O3Rb" }
+    ]
+  },
+  "about": {
+    "eyebrow": "About",
+    "headline": "A practitioner of",
+    "accent": "collaboration as a science.",
+    "text": "Kevin brings together AI foresight, cybernetics and geopolitical strategy to build alliances between governments, enterprises and founders. He has worked across more than 60 countries and studied at UC Berkeley and Maastricht University.",
+    "stages": "Stages include the UK House of Lords, Horasis, CGTN, Mindvalley and Maastricht University.",
+    "roles": [
+      { "role": "Co-Founder and Managing Director", "org": "J3D.AI", "href": "https://j3d.ai/" },
+      { "role": "Co-Founder", "org": "House of Collaboration, Davos", "href": "https://j3d.ai/hoc/" },
+      { "role": "Founding Member", "org": "Estonian Leap Programme", "href": "" },
+      { "role": "Founding Curator, Estonia", "org": "Global Shapers Community", "href": "" },
+      { "role": "Vice Chair", "org": "Europe India Centre for Business and Industry", "href": "" }
+    ]
+  },
+  "practice": {
+    "eyebrow": "What he does",
+    "headline": "Three practices,",
+    "accent": "one architecture.",
+    "items": [
+      { "title": "Market Access Advisory", "text": "Market entry, government introductions and MoU structuring across China, Vietnam, India and the New Nordics." },
+      { "title": "AI Readiness", "text": "A structured, board-ready view of how ready an organisation is for AI, with a prioritised roadmap." },
+      { "title": "Sovereign Convening", "text": "Invitation-only rooms built for decision density, led by the House of Collaboration in Davos." }
+    ],
+    "statsLabel": "House of Collaboration, Davos 2026",
+    "stats": [
+      { "value": "850+", "label": "Delegates" },
+      { "value": "70+", "label": "Countries" },
+      { "value": "$3T", "label": "GDP in the room" }
+    ]
+  },
+  "works": {
+    "eyebrow": "Selected highlights",
+    "headline": "Work that",
+    "accent": "travels.",
+    "items": [
+      { "kind": "Report", "year": "2025", "title": "House of Collaboration Insights Report 2025", "text": "Outcomes from the Davos week across AI readiness, GovTech, sovereign infrastructure and capital deployment.", "cta": "Download PDF", "href": "https://docs.j3d.ai/hubfs/J3D.AI%20Davos%20Insights%20Report%202025.pdf" },
+      { "kind": "Whitepaper", "year": "2025", "title": "Davos Foresight: Our World in 2125", "text": "Forty-two global experts, nine visions of the future.", "cta": "Download PDF", "href": "https://docs.j3d.ai/hubfs/Davos%20-%20Foresight%20Whitepaper%20-%20Our%20World%20in%202125.pdf" },
+      { "kind": "Think tank", "year": "Allianz SE", "title": "NextGenIT and Cybersecurity Think Tank", "text": "More than 15 whitepapers shaping the cybersecurity roadmap of a DAX40 enterprise.", "cta": "", "href": "" },
+      { "kind": "Programme", "year": "ESMT Berlin", "title": "SyntAIgration: CyberBrains", "text": "Three days with 32 thought leaders in AI, cybersecurity, philosophy and governance.", "cta": "View at ESMT", "href": "https://esmt.berlin/faculty-research/dsi/syntAIgration" }
+    ],
+    "more": [
+      { "label": "Gyeonggi 2024: DACH Study Tour", "href": "https://docsend.com/view/5kbqujmwi9mkztqw" },
+      { "label": "Future of Climate Summit: Exemplary Models", "href": "https://docsend.com/view/v3bk7aie2qu4enfp" }
+    ]
+  },
+  "voices": {
+    "eyebrow": "Voices",
+    "items": [
+      { "quote": "J3D.AI made it simple for us to create impactful thought leadership for our in-house think tank.", "name": "Dr Ralf Schneider", "role": "Senior Fellow and former Group CIO, Allianz SE" },
+      { "quote": "Observing the progression of our dialogues, and our collective approach to the subjects has been truly enlightening with J3D.AI reporting.", "name": "Marius von Spreti", "role": "Head of Cybersecurity, Deloitte" }
+    ]
+  },
+  "partners": {
+    "eyebrow": "Partners and clients",
+    "items": [
+      { "name": "Allianz SE", "logo": "/images/logos/allianz-se-logo.webp" },
+      { "name": "Telefónica", "logo": "/images/logos/telefonica-logo.webp" },
+      { "name": "Deloitte", "logo": "/images/logos/deloitte-logo.webp" },
+      { "name": "Palo Alto Networks", "logo": "/images/logos/palo-alto-networks-logo.webp" },
+      { "name": "Invest India", "logo": "/images/logos/invest-india-logo.webp" },
+      { "name": "Ministry of Foreign Affairs of Estonia", "logo": "/images/logos/ministry-of-foreign-affairs-of-estonia-logo.webp" },
+      { "name": "Ministry of Economic Affairs and Communications of Estonia", "logo": "/images/logos/ministry-of-economic-affairs-and-communications-of-estonia-logo.webp" },
+      { "name": "e-Residency", "logo": "/images/logos/e-residency-logo.webp" },
+      { "name": "ESMT Berlin", "logo": "/images/logos/esmt-berlin-logo.webp" },
+      { "name": "Security Research Labs", "logo": "/images/logos/security-research-labs-logo.webp" },
+      { "name": "Board Intelligence", "logo": "/images/logos/board-intelligence-logo.webp" },
+      { "name": "Bavarian Foresight Institute", "logo": "/images/logos/bavarian-foresight-institute-logo.webp" },
+      { "name": "TDS", "logo": "/images/logos/tds-logo.webp" },
+      { "name": "ITU", "logo": "/images/logos/itu-logo.webp" },
+      { "name": "UnternehmerTUM", "logo": "/images/logos/unternehmertum-logo.webp" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "headline": "Let's",
+    "accent": "collaborate.",
+    "text": "For delegations, summits, advisory mandates or speaking.",
+    "email": "kevin@j3d.ai",
+    "links": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/kevinvarend/" },
+      { "label": "Instagram", "href": "https://www.instagram.com/kevin.varend/" },
+      { "label": "Book a call with the team", "href": "https://calendly.com/j3d-ai/hoc" }
+    ]
+  }
+}
